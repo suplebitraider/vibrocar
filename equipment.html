@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дополнительное оборудование - VIBRO CAR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Назад</a>
+
+        <header class="header">
+            <div class="logo">VIBRO CAR</div>
+            <div class="slogan">Дополнительное оборудование</div>
+        </header>
+
+        <div class="product-grid">
+            <!-- Шум-детектор -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div>
+                        <div class="product-title">Шум-детектор Steelman</div>
+                    </div>
+                    <div class="product-price">85 000 ₽</div>
+                </div>
+                <div class="product-specs">
+                    <p style="font-size: 14px; line-height: 1.5; margin-bottom: 15px;">
+                        Профессиональное оборудование для выявления неисправностей подвески. 
+                        4 датчика и пульт с передачей звукового сигнала.
+                    </p>
+                    <div class="spec-item">
+                        <span class="spec-name">Тип:</span>
+                        <span class="spec-value">Акустический детектор</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Датчики:</span>
+                        <span class="spec-value">4 шт</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Назначение:</span>
+                        <span class="spec-value">Диагностика стуков</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary btn-small" onclick="addToCart('Шум-детектор', 85000)">
+                        Добавить
+                    </button>
+                </div>
+            </div>
+
+            <!-- Стетоскоп -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div>
+                        <div class="product-title">Стетоскоп Steelman</div>
+                    </div>
+                    <div class="product-price">35 000 ₽</div>
+                </div>
+                <div class="product-specs">
+                    <p style="font-size: 14px; line-height: 1.5; margin-bottom: 15px;">
+                        Чувствительный датчик с наушниками для точного выявления неисправностей 
+                        подвески и других узлов автомобиля.
+                    </p>
+                    <div class="spec-item">
+                        <span class="spec-name">Тип:</span>
+                        <span class="spec-value">Электронный стетоскоп</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Комплектация:</span>
+                        <span class="spec-value">Наушники + датчик</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Точность:</span>
+                        <span class="spec-value">Высокая</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary btn-small" onclick="addToCart('Стетоскоп', 35000)">
+                        Добавить
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn btn-primary" onclick="navigateTo('contacts.html')" style="width: 100%;">
+                🔧 Заказать оборудование
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('equipmentCart')) || [];
+            cart.push({ name: name, price: price });
+            localStorage.setItem('equipmentCart', JSON.stringify(cart));
+            
+            alert('Оборудование "' + name + '" добавлено в заявку!');
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

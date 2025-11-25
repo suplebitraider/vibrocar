@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBRO CAR - Вибростенды</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Хедер -->
+        <header class="header">
+            <div class="logo">VIBRO CAR</div>
+            <div class="slogan">ВИБРОСТЕНДЫ ДЛЯ АВТОСЕРВИСОВ</div>
+        </header>
+
+        <!-- Главный баннер -->
+        <section class="hero">
+            <div class="recommended-badge">🔥 РЕКОМЕНДУЕМ</div>
+            <h1>Усиленная базовая комплектация</h1>
+            <div class="price">790 000 руб</div>
+            <div class="features">
+                <div class="feature">
+                    <span class="value">5 мес</span>
+                    <span class="label">срок окупаемости</span>
+                </div>
+                <div class="feature">
+                    <span class="value">3 500 руб</span>
+                    <span class="label">средний чек</span>
+                </div>
+                <div class="feature">
+                    <span class="value">1 час</span>
+                    <span class="label">время диагностики</span>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="navigateTo('calculator.html')">
+                    📊 Рассчитать окупаемость
+                </button>
+                <button class="btn btn-secondary" onclick="navigateTo('catalog.html')">
+                    🏪 Все комплектации
+                </button>
+            </div>
+        </section>
+
+        <!-- Навигация -->
+        <nav class="navigation">
+            <div class="nav-grid">
+                <div class="nav-item" onclick="navigateTo('calculator.html')">
+                    <div class="nav-icon">📊</div>
+                    <span>Калькулятор</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('catalog.html')">
+                    <div class="nav-icon">🏪</div>
+                    <span>Каталог</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('equipment.html')">
+                    <div class="nav-icon">🔧</div>
+                    <span>Оборудование</span>
+                </div>
+                <div class="nav-item" onclick="navigateTo('contacts.html')">
+                    <div class="nav-icon">📞</div>
+                    <span>Контакты</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Преимущества -->
+        <section class="advantages">
+            <h2>Почему выбирают VIBRO CAR</h2>
+            <div class="advantage-grid">
+                <div class="advantage">
+                    <div class="icon">🎓</div>
+                    <h3>Обучим и тех.поддержка</h3>
+                    <p>Полное обучение работе с оборудованием</p>
+                </div>
+                <div class="advantage">
+                    <div class="icon">🛡️</div>
+                    <h3>Гарантия до 1 года</h3>
+                    <p>Официальная гарантия на все оборудование</p>
+                </div>
+                <div class="advantage">
+                    <div class="icon">📦</div>
+                    <h3>В наличии и под заказ</h3>
+                    <p>Быстрая поставка по всей России</p>
+                </div>
+                <div class="advantage">
+                    <div class="icon">⚡</div>
+                    <h3>Новая технология</h3>
+                    <p>Современные решения для диагностики</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+        
+        // Авто-расчет при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('VIBRO CAR Mini App loaded');
+        });
+    </script>
+</body>
+</html>

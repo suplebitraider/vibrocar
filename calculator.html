@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор окупаемости - VIBRO CAR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Кнопка назад -->
+        <a href="index.html" class="back-button">← Назад</a>
+
+        <header class="header">
+            <div class="logo">VIBRO CAR</div>
+            <div class="slogan">Калькулятор окупаемости</div>
+        </header>
+
+        <!-- Калькулятор -->
+        <section class="calculator">
+            <h2>Рассчитайте доходность вибростенда</h2>
+            
+            <div class="form-group">
+                <label for="configSelect">Комплектация:</label>
+                <select id="configSelect" class="config-select">
+                    <option value="790000">Усиленная базовая - 790 000 руб</option>
+                    <option value="750000">Базовая - 750 000 руб</option>
+                    <option value="780000">С лестницами - 780 000 руб</option>
+                    <option value="770000">С шумоизоляцией - 770 000 руб</option>
+                    <option value="810000">С лестницами и шумоизоляцией - 810 000 руб</option>
+                    <option value="1300000">Полная - 1 300 000 руб</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="clientsPerDay">Клиентов в день:</label>
+                <input type="range" id="clientsPerDay" min="1" max="10" value="3">
+                <div class="range-value"><span id="clientsValue">3</span> клиентов</div>
+            </div>
+
+            <div class="form-group">
+                <label for="diagnosticPrice">Стоимость диагностики (руб):</label>
+                <input type="number" id="diagnosticPrice" value="3500" min="1000" max="10000">
+            </div>
+
+            <div class="form-group">
+                <label for="workingDays">Рабочих дней в месяце:</label>
+                <input type="number" id="workingDays" value="22" min="10" max="31">
+            </div>
+
+            <button class="btn btn-primary" onclick="calculateROI()" style="width: 100%; margin-bottom: 20px;">
+                📊 Рассчитать окупаемость
+            </button>
+
+            <!-- Результаты -->
+            <div class="results" id="results">
+                <h3>Результаты расчета:</h3>
+                <div class="result-item">
+                    <span class="result-label">Стоимость оборудования:</span>
+                    <span class="result-value" id="equipmentCost">790 000 руб</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Месячный доход:</span>
+                    <span class="result-value" id="monthlyIncome">231 000 руб</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Месячная прибыль:</span>
+                    <span class="result-value" id="monthlyProfit">138 600 руб</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Срок окупаемости:</span>
+                    <span class="result-value" id="paybackPeriod">6 месяцев</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Годовая прибыль:</span>
+                    <span class="result-value" id="yearlyProfit">1 663 200 руб</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="navigateTo('contacts.html')">
+                    📞 Получить консультацию
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Обновление значения слайдера
+        const clientsSlider = document.getElementById('clientsPerDay');
+        const clientsValue = document.getElementById('clientsValue');
+        
+        clientsSlider.addEventListener('input', function() {
+            clientsValue.textContent = this.value;
+        });
+
+        function calculateROI() {
+            // Данные из формы
+            const equipmentPrice = parseInt(document.getElementById('configSelect').value);
+            const clientsPerDay = parseInt(document.getElementById('clientsPerDay').value);
+            const diagnosticPrice = parseInt(document.getElementById('diagnosticPrice').value);
+            const workingDays = parseInt(document.getElementById('workingDays').value);
+            
+            // Константы
+            const costPercentage = 0.4; // 40% затрат
+
+            // Расчеты
+            const monthlyIncome = clientsPerDay * diagnosticPrice * workingDays;
+            const monthlyProfit = monthlyIncome * (1 - costPercentage);
+            const paybackMonths = Math.ceil(equipmentPrice / monthlyProfit);
+            const yearlyProfit = monthlyProfit * 12;
+
+            // Обновление результатов
+            document.getElementById('equipmentCost').textContent = equipmentPrice.toLocaleString() + ' руб';
+            document.getElementById('monthlyIncome').textContent = monthlyIncome.toLocaleString() + ' руб';
+            document.getElementById('monthlyProfit').textContent = Math.round(monthlyProfit).toLocaleString() + ' руб';
+            document.getElementById('paybackPeriod').textContent = paybackMonths + ' месяцев';
+            document.getElementById('yearlyProfit').textContent = Math.round(yearlyProfit).toLocaleString() + ' руб';
+        }
+
+        // Авторасчет при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateROI();
+        });
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

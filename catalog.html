@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог комплектаций - VIBRO CAR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Назад</a>
+
+        <header class="header">
+            <div class="logo">VIBRO CAR</div>
+            <div class="slogan">Каталог комплектаций</div>
+        </header>
+
+        <div class="product-grid">
+            <!-- Усиленная базовая (рекомендуемая) -->
+            <div class="product-card featured">
+                <div class="product-header">
+                    <div>
+                        <div class="product-title">Усиленная базовая</div>
+                    </div>
+                    <div class="product-price">790 000 ₽</div>
+                </div>
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-name">Мощность:</span>
+                        <span class="spec-value">6,5 кВт</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Грузоподъемность:</span>
+                        <span class="spec-value">4,5 тонны</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Частота:</span>
+                        <span class="spec-value">400 такт/мин</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Подъем:</span>
+                        <span class="spec-value">25 мм</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary btn-small" onclick="selectConfiguration(790000, 'Усиленная базовая')">
+                        Выбрать
+                    </button>
+                    <button class="btn btn-secondary btn-small" onclick="navigateTo('calculator.html')">
+                        Расчет
+                    </button>
+                </div>
+            </div>
+
+            <!-- Базовая -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div>
+                        <div class="product-title">Базовая</div>
+                    </div>
+                    <div class="product-price">750 000 ₽</div>
+                </div>
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-name">Мощность:</span>
+                        <span class="spec-value">5,5 кВт</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Грузоподъемность:</span>
+                        <span class="spec-value">4,5 тонны</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Частота:</span>
+                        <span class="spec-value">400 такт/мин</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary btn-small" onclick="selectConfiguration(750000, 'Базовая')">
+                        Выбрать
+                    </button>
+                    <button class="btn btn-secondary btn-small" onclick="navigateTo('calculator.html')">
+                        Расчет
+                    </button>
+                </div>
+            </div>
+
+            <!-- Полная -->
+            <div class="product-card">
+                <div class="product-header">
+                    <div>
+                        <div class="product-title">Полная</div>
+                    </div>
+                    <div class="product-price">1 300 000 ₽</div>
+                </div>
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-name">Мощность:</span>
+                        <span class="spec-value">6,5 кВт</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Грузоподъемность:</span>
+                        <span class="spec-value">4,5 тонны</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">Частотный диапазон:</span>
+                        <span class="spec-value">10-140 Гц</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-name">4 активных стенда</span>
+                        <span class="spec-value"></span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button class="btn btn-primary btn-small" onclick="selectConfiguration(1300000, 'Полная')">
+                        Выбрать
+                    </button>
+                    <button class="btn btn-secondary btn-small" onclick="navigateTo('calculator.html')">
+                        Расчет
+                    </button>
+                </div>
+            </div>
+
+            <!-- Добавьте остальные комплектации по аналогии -->
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn btn-primary" onclick="navigateTo('contacts.html')" style="width: 100%;">
+                🏪 Получить полный каталог
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function selectConfiguration(price, name) {
+            localStorage.setItem('selectedConfig', JSON.stringify({
+                price: price,
+                name: name
+            }));
+            navigateTo('calculator.html');
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

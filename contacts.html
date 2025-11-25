@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - VIBRO CAR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Назад</a>
+
+        <header class="header">
+            <div class="logo">VIBRO CAR</div>
+            <div class="slogan">Контакты и заявка</div>
+        </header>
+
+        <!-- Форма заявки -->
+        <section class="calculator">
+            <h2>Оставить заявку</h2>
+            
+            <div class="form-group">
+                <label for="userName">Ваше имя:</label>
+                <input type="text" id="userName" placeholder="Иван Иванов">
+            </div>
+
+            <div class="form-group">
+                <label for="userPhone">Телефон:</label>
+                <input type="tel" id="userPhone" placeholder="+7 (999) 999-99-99">
+            </div>
+
+            <div class="form-group">
+                <label for="userEmail">Email:</label>
+                <input type="email" id="userEmail" placeholder="ivan@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="userCity">Город:</label>
+                <input type="text" id="userCity" placeholder="Москва">
+            </div>
+
+            <div class="form-group">
+                <label for="interest">Что вас интересует:</label>
+                <select id="interest">
+                    <option value="consult">Консультация по вибростендам</option>
+                    <option value="enhanced">Усиленная базовая комплектация</option>
+                    <option value="basic">Базовая комплектация</option>
+                    <option value="full">Полная комплектация</option>
+                    <option value="equipment">Дополнительное оборудование</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Сообщение:</label>
+                <textarea id="message" rows="4" placeholder="Расскажите о ваших задачах..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" onclick="submitApplication()" style="width: 100%;">
+                📨 Отправить заявку
+            </button>
+        </section>
+
+        <!-- Контакты -->
+        <section class="advantages" style="margin-top: 30px;">
+            <h2>Наши контакты</h2>
+            <div class="advantage-grid">
+                <div class="advantage">
+                    <div class="icon">📍</div>
+                    <h3>Адрес</h3>
+                    <p>г. Казань, ул. Клубная 21</p>
+                </div>
+                <div class="advantage">
+                    <div class="icon">📞</div>
+                    <h3>Телефон</h3>
+                    <p>+7 (927) 4385-0-1</p>
+                </div>
+                <div class="advantage">
+                    <div class="icon">🕒</div>
+                    <h3>Время работы</h3>
+                    <p>Пн-Пт: 9:00-18:00</p>
+                </div>
+                <div class="advantage">
+                    <div class="icon">🚗</div>
+                    <h3>Приезжайте</h3>
+                    <p>На экскурсию в наш центр</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function submitApplication() {
+            const application = {
+                name: document.getElementById('userName').value,
+                phone: document.getElementById('userPhone').value,
+                email: document.getElementById('userEmail').value,
+                city: document.getElementById('userCity').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Сохраняем заявку в localStorage
+            let applications = JSON.parse(localStorage.getItem('applications')) || [];
+            applications.push(application);
+            localStorage.setItem('applications', JSON.stringify(applications));
+
+            // Показываем подтверждение
+            alert('✅ Заявка отправлена! Мы свяжемся с вами в ближайшее время.');
+            
+            // Очищаем форму
+            document.getElementById('userName').value = '';
+            document.getElementById('userPhone').value = '';
+            document.getElementById('userEmail').value = '';
+            document.getElementById('userCity').value = '';
+            document.getElementById('message').value = '';
+        }
+
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>
